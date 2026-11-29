@@ -368,6 +368,16 @@
       </div>
       <div class="counter-big" id="ctTotal">–</div>
       <p class="counter-sub">votos registrados · atualizado ao vivo</p>
+<div id="relogioBox" style="margin:26px auto 6px;max-width:560px;text-align:center">
+<div id="relogioTitulo" style="color:#ffd34d;font-weight:800;letter-spacing:.06em;font-size:15px;text-transform:uppercase;margin-bottom:12px">⏳ A votação começa em</div>
+<div style="display:flex;gap:10px;justify-content:center">
+<div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:14px;min-width:74px;padding:10px 6px"><div id="cdD" style="font-size:34px;font-weight:900;color:#fff;line-height:1">00</div><div style="font-size:11px;color:#cbd5e1;letter-spacing:.08em;margin-top:4px">DIAS</div></div>
+<div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:14px;min-width:74px;padding:10px 6px"><div id="cdH" style="font-size:34px;font-weight:900;color:#fff;line-height:1">00</div><div style="font-size:11px;color:#cbd5e1;letter-spacing:.08em;margin-top:4px">HORAS</div></div>
+<div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:14px;min-width:74px;padding:10px 6px"><div id="cdM" style="font-size:34px;font-weight:900;color:#fff;line-height:1">00</div><div style="font-size:11px;color:#cbd5e1;letter-spacing:.08em;margin-top:4px">MIN</div></div>
+<div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:14px;min-width:74px;padding:10px 6px"><div id="cdS" style="font-size:34px;font-weight:900;color:#ffd34d;line-height:1">00</div><div style="font-size:11px;color:#cbd5e1;letter-spacing:.08em;margin-top:4px">SEG</div></div>
+</div>
+<div style="color:#e2e8f0;font-size:13px;margin-top:10px">Votação: segunda, 30/11, das 06h às 19h</div>
+</div>
       <div class="counter-grid">
         <div class="counter-card">
           <div class="cc-name">Henrique Moronari</div>
@@ -466,7 +476,7 @@
         <p>Selecione um nome, informe seu CPF e confirme aqui mesmo, direto pelo site. É grátis: o voto é computado na hora e cada CPF conta uma única vez. CPF inválido não vota.</p>
       </div>
 <div id="prazoBox" style="max-width:640px;margin:18px auto 0;background:#fff7e0;border:2px solid #d97706;color:#7c2d12;border-radius:14px;padding:14px 18px;text-align:center;font-size:17px">
-⏳ <b>Votação aberta até terça, 01/12, às 15h</b><br />Faltam <b id="contagem">…</b> para encerrar
+🕐 <b>Votação segunda, 30/11, das 06h às 19h</b><br />Faltam <b id="contagem">…</b> para abrir
 </div>
       <div class="vote-panel">
         <h3>Escolha um dos três indicados</h3>
@@ -650,7 +660,8 @@
   }
 
   btn.addEventListener("click", function(){
-    if(Date.now() >= PRAZO){ atualizarPrazo(); msg("Votação encerrada. O prazo terminou terça, 01/12, às 15h."); return; }
+    if(Date.now() < INICIO){ atualizarPrazo(); msg("A votação ainda não abriu. Ela abre segunda, 30/11, às 06h."); return; }
+    if(Date.now() >= PRAZO){ atualizarPrazo(); msg("Votação encerrada. O prazo terminou segunda, 30/11, às 19h."); return; }
     if(!selected){ msg("Selecione um dos três nomes acima para votar."); return; }
     var numero = cpfValido(tel.value);
     if(!numero){ msg("CPF inválido. Confira os números e tente de novo — CPF com dígito errado ou inventado não vota."); return; }
@@ -682,21 +693,45 @@
 </script>
 
 <script>
-var PRAZO = new Date("2026-12-01T15:00:00-03:00").getTime();
+var INICIO = new Date("2026-11-30T06:00:00-03:00").getTime();
+var PRAZO = new Date("2026-11-30T19:00:00-03:00").getTime();
 function atualizarPrazo(){
   var box = document.getElementById("prazoBox");
-  var el = document.getElementById("contagem");
   var btn = document.getElementById("confirmBtn");
-  var falta = PRAZO - Date.now();
-  if(falta <= 0){
-    if(box) box.innerHTML = "🔒 <b>Votação encerrada</b> — o prazo terminou terça, 01/12, às 15h. Obrigado a todos que participaram!";
-    if(btn){ btn.disabled = true; btn.textContent = "Votação encerrada"; }
-    var ci = document.getElementById("cpfInput"); if(ci) ci.disabled = true;
+  var ci = document.getElementById("cpfInput");
+  var agora = Date.now();
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function relogio(falta){
+    var s = Math.floor(falta/1000), d = Math.floor(s/86400), h = Math.floor((s%86400)/3600), m = Math.floor((s%3600)/60), ss = s%60;
+    var eD = document.getElementById("cdD"), eH = document.getElementById("cdH"), eM = document.getElementById("cdM"), eS = document.getElementById("cdS");
+    if(eD) eD.textContent = pad(d); if(eH) eH.textContent = pad(h); if(eM) eM.textContent = pad(m); if(eS) eS.textContent = pad(ss);
+    return (d > 0 ? d + "d " : "") + h + "h " + m + "min " + ss + "s";
+  }
+  var rt = document.getElementById("relogioTitulo");
+  if(agora < INICIO){
+    if(rt) rt.textContent = "⏳ A votação começa em";
+    var faltaTxt = relogio(INICIO - agora);
+    if(box) box.innerHTML = "🕐 <b>A votação abre segunda, 30/11, às 06h</b> e encerra às 19h do mesmo dia.<br />Faltam <b>" + faltaTxt + "</b> para abrir";
+    if(btn){ btn.disabled = true; btn.textContent = "A votação abre segunda, às 06h"; }
+    if(ci) ci.disabled = true;
     document.querySelectorAll(".opt").forEach(function(o){ o.disabled = true; });
     return;
   }
-  var s = Math.floor(falta/1000), d = Math.floor(s/86400), h = Math.floor((s%86400)/3600), m = Math.floor((s%3600)/60), ss = s%60;
-  if(el) el.textContent = (d > 0 ? d + "d " : "") + h + "h " + m + "min " + ss + "s";
+  if(agora >= PRAZO){
+    if(rt) rt.textContent = "🔒 Votação encerrada";
+    ["cdD","cdH","cdM","cdS"].forEach(function(id){ var e = document.getElementById(id); if(e) e.textContent = "00"; });
+    if(box) box.innerHTML = "🔒 <b>Votação encerrada</b> — o prazo terminou segunda, 30/11, às 19h. Obrigado a todos que participaram!";
+    if(btn){ btn.disabled = true; btn.textContent = "Votação encerrada"; }
+    if(ci) ci.disabled = true;
+    document.querySelectorAll(".opt").forEach(function(o){ o.disabled = true; });
+    return;
+  }
+  if(rt) rt.textContent = "⏳ A votação encerra em";
+  var faltaTxt2 = relogio(PRAZO - agora);
+  if(box) box.innerHTML = "⏳ <b>Votação aberta — até segunda, 30/11, às 19h</b><br />Faltam <b>" + faltaTxt2 + "</b> para encerrar";
+  if(btn && btn.textContent.indexOf("abre segunda") >= 0){ btn.disabled = false; btn.textContent = "Selecione um nome para votar"; }
+  if(ci && ci.disabled) ci.disabled = false;
+  document.querySelectorAll(".opt").forEach(function(o){ o.disabled = false; });
 }
 atualizarPrazo();
 setInterval(atualizarPrazo, 1000);
