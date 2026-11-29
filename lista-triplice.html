@@ -222,16 +222,16 @@
 
 /* ===== Contador online + votação pelo site (Supabase) ===== */
 .count-strip{position:sticky;top:0;z-index:60;background:#0e2a5c;color:#fff;box-shadow:0 2px 14px rgba(0,0,0,.25)}
-.count-strip .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.count-strip .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:5px;padding-bottom:5px}
 .count-strip .cs-label{font-weight:800;letter-spacing:.06em;font-size:.78rem;text-transform:uppercase;display:flex;align-items:center;gap:8px}
 .count-strip .cs-dot{width:9px;height:9px;border-radius:50%;background:#37d67a;box-shadow:0 0 0 0 rgba(55,214,122,.6);animation:csPulse 1.8s infinite}
 @keyframes csPulse{0%{box-shadow:0 0 0 0 rgba(55,214,122,.55)}70%{box-shadow:0 0 0 9px rgba(55,214,122,0)}100%{box-shadow:0 0 0 0 rgba(55,214,122,0)}}
-.count-strip .cs-total{font-size:1.5rem;font-weight:900;line-height:1}
+.count-strip .cs-total{font-size:1.15rem;font-weight:900;line-height:1}
 .count-strip .cs-cands{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;font-size:.86rem}
 .count-strip .cs-cands b{font-size:1rem}
-.counter-sec{background:linear-gradient(180deg,#0e2a5c,#123a7d);color:#fff;padding:56px 0}
+.counter-sec{background:linear-gradient(180deg,#0e2a5c,#123a7d);color:#fff;padding:36px 0}
 .counter-sec .kicker{color:#ffd75e}
-.counter-big{font-size:clamp(3.2rem,10vw,5.2rem);font-weight:900;line-height:1;text-align:center}
+.counter-big{font-size:clamp(2.4rem,8vw,3.6rem);font-weight:900;line-height:1;text-align:center}
 .counter-sub{text-align:center;opacity:.85;margin-top:6px}
 .counter-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
 .counter-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:18px;text-align:center}
@@ -461,11 +461,11 @@
       <div class="sec-head">
         <span class="kicker">Enquete aberta</span>
         <h2>Quem você apoia para administrador regional?</h2>
-        <p>Selecione um nome, informe seu telefone e confirme aqui mesmo, direto pelo site. É grátis: o voto é computado na hora e cada número de telefone conta uma única vez.</p>
+        <p>Selecione um nome, informe seu CPF e confirme aqui mesmo, direto pelo site. É grátis: o voto é computado na hora e cada CPF conta uma única vez. CPF inválido não vota.</p>
       </div>
       <div class="vote-panel">
         <h3>Escolha um dos três indicados</h3>
-        <p>Um voto por número de telefone. O contador acima soma seu voto na hora.</p>
+        <p>Um voto por CPF válido. O contador acima soma seu voto na hora.</p>
         <div class="options" role="radiogroup" aria-label="Opções de voto">
           <button type="button" class="opt" role="radio" aria-checked="false" data-name="Henrique Moronari" data-cand="henrique">
             <span class="bar" style="background:#178a43"></span><span class="dot" aria-hidden="true"></span>
@@ -484,19 +484,19 @@
           </button>
         </div>
         <div class="phone-row">
-          <label for="telInput">Seu telefone, com DDD (só números)</label>
-          <input id="telInput" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(61) 99999-9999" />
+          <label for="cpfInput">Seu CPF</label>
+          <input id="cpfInput" type="text" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14" />
           <button id="confirmBtn" class="btn vote-cta" type="button" disabled>Selecione um nome para votar</button>
         </div>
         <div class="vote-done" id="voteDone" role="status"></div>
         <div class="vote-note">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <span><strong>Por que pelo telefone?</strong> Seu voto fica gravado no banco de dados da enquete, amarrado ao seu número. Limpar cookies, trocar de navegador ou de aparelho não gera um segundo voto — número repetido é recusado. O contador desta página mostra os votos computados em tempo real. Esta é uma consulta comunitária de apoio; a nomeação final cabe à governadora.</span>
+          <span><strong>Por que pelo CPF?</strong> Seu voto fica gravado no banco de dados da enquete, amarrado ao seu CPF. O sistema confere os dígitos do CPF: número aleatório ou inválido é recusado na hora. Limpar cookies, trocar de navegador ou de aparelho não gera um segundo voto — CPF repetido é recusado. O contador desta página mostra os votos computados em tempo real. Esta é uma consulta comunitária de apoio; a nomeação final cabe à governadora.</span>
         </div>
       </div>
       <div class="steps">
         <div class="step"><div class="num">1</div><h3>Escolha o nome</h3><p>Toque em um dos três indicados da lista tríplice, aqui ou nos cartões acima.</p></div>
-        <div class="step"><div class="num">2</div><h3>Digite seu telefone</h3><p>Informe seu número com DDD no campo abaixo das opções. É ele que garante um voto por pessoa.</p></div>
+        <div class="step"><div class="num">2</div><h3>Digite seu CPF</h3><p>Informe seu CPF no campo abaixo das opções. É ele que garante um voto por pessoa: CPF inválido não entra.</p></div>
         <div class="step"><div class="num">3</div><h3>Confirme o voto</h3><p>Toque em “Confirmar voto” e pronto: o voto é computado na hora e o contador atualiza. Sem custo e sem cadastro.</p></div>
       </div>
     </div>
@@ -557,7 +557,7 @@
         <h4>Participe</h4>
         <a href="#votar">Votar na enquete</a>
         <a href="https://wa.me/5561982688294?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20consulta%20comunit%C3%A1ria%20da%20Lista%20Tr%C3%ADplice%20do%20Riacho%20Fundo%20I." target="_blank" rel="noopener">Falar no WhatsApp oficial</a>
-        <p style="margin:8px 0 0">Número oficial: xxxxx<br />Votação gratuita, direto pelo site, um voto por telefone.</p>
+        <p style="margin:8px 0 0">Número oficial: xxxxx<br />Votação gratuita, direto pelo site, um voto por CPF.</p>
       </div>
     </div>
     <div class="foot-bottom">
@@ -601,7 +601,7 @@
 
   // ---------- Votação ----------
   var opts = Array.prototype.slice.call(document.querySelectorAll(".opt"));
-  var tel = document.getElementById("telInput");
+  var tel = document.getElementById("cpfInput");
   var btn = document.getElementById("confirmBtn");
   var done = document.getElementById("voteDone");
   var selected = null;
@@ -618,23 +618,43 @@
   }
   opts.forEach(function(opt){ opt.addEventListener("click", function(){ select(opt); }); });
 
-  function normalizar(bruto){
+  function cpfValido(bruto){
     var d = (bruto || "").replace(/\D/g, "");
-    if(d.indexOf("55") === 0 && (d.length === 12 || d.length === 13)) return d;
-    if(d.length === 10 || d.length === 11) return "55" + d;
-    return null;
+    if(d.length !== 11) return null;
+    if(/^(\d)\1{10}$/.test(d)) return null;
+    var soma = 0, i, resto;
+    for(i = 0; i < 9; i++) soma += parseInt(d.charAt(i), 10) * (10 - i);
+    resto = (soma * 10) % 11;
+    if(resto === 10) resto = 0;
+    if(resto !== parseInt(d.charAt(9), 10)) return null;
+    soma = 0;
+    for(i = 0; i < 10; i++) soma += parseInt(d.charAt(i), 10) * (11 - i);
+    resto = (soma * 10) % 11;
+    if(resto === 10) resto = 0;
+    if(resto !== parseInt(d.charAt(10), 10)) return null;
+    return d;
+  }
+  if(tel){
+    tel.addEventListener("input", function(){
+      var d = tel.value.replace(/\D/g, "").slice(0, 11);
+      var f = d;
+      if(d.length > 9) f = d.slice(0,3) + "." + d.slice(3,6) + "." + d.slice(6,9) + "-" + d.slice(9);
+      else if(d.length > 6) f = d.slice(0,3) + "." + d.slice(3,6) + "." + d.slice(6);
+      else if(d.length > 3) f = d.slice(0,3) + "." + d.slice(3);
+      tel.value = f;
+    });
   }
 
   btn.addEventListener("click", function(){
     if(!selected){ msg("Selecione um dos três nomes acima para votar."); return; }
-    var numero = normalizar(tel.value);
-    if(!numero){ msg("Telefone inválido. Digite DDD + número, só dígitos (ex.: 61 99999-9999)."); return; }
+    var numero = cpfValido(tel.value);
+    if(!numero){ msg("CPF inválido. Confira os números e tente de novo — CPF com dígito errado ou inventado não vota."); return; }
     btn.disabled = true;
     btn.textContent = "Registrando voto...";
     fetch(SB + "/rest/v1/votos", {
       method: "POST",
       headers: Object.assign({}, HEAD, {"Prefer": "return=minimal"}),
-      body: JSON.stringify({telefone: numero, candidato: selected.getAttribute("data-cand")})
+      body: JSON.stringify({cpf: numero, candidato: selected.getAttribute("data-cand")})
     }).then(function(r){
       if(r.status === 201 || r.status === 204){
         msg("✓ Voto registrado para " + selected.getAttribute("data-name") + "! Ele já entrou no contador.");
@@ -642,7 +662,7 @@
         var c = document.getElementById("contador");
         if(c) c.scrollIntoView({behavior:"smooth"});
       } else if(r.status === 409){
-        msg("Este número já votou. Cada telefone pode votar uma única vez.");
+        msg("Este CPF já votou. Cada CPF pode votar uma única vez.");
       } else {
         msg("Não consegui registrar agora. Verifique sua conexão e tente de novo.");
       }
